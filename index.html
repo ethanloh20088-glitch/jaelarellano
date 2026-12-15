@@ -48,6 +48,17 @@ nav .links a:hover,nav .links a:focus-visible{background:#fff;color:var(--ink)}
 h1.name{margin:.05em 0 0;font:800 clamp(40px,8.6vw,138px)/.95 Unbounded,sans-serif;letter-spacing:-.04em;text-align:center;white-space:nowrap}
 .spk{position:absolute;pointer-events:none;color:#fff;text-shadow:0 0 10px #ff9cc8,0 0 22px #ff6fae;animation:tw 2.8s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.2;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(30deg)}}
+@media (max-width:640px){
+  #top{padding-left:0;padding-right:0}
+  h1.name{white-space:normal;font-size:12.5vw;line-height:1.1;padding:0 6vw}
+  h1.name span{display:block}
+  .kicker{padding:0 6vw;text-align:center}
+  .it{width:74vw!important;margin-left:-37vw!important}
+  .floor{top:calc(4% + 74vw*.625 + 3px)!important}
+  .flow{flex:none!important;height:calc(74vw*.625 + 70px);min-height:0!important}
+  .cap{margin-top:0}
+  .ctrl{padding:0 16px}
+}
 .flow{position:relative;width:100%;flex:1;min-height:clamp(300px,44vh,470px);margin-top:clamp(10px,3vh,30px);perspective:1100px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .flow.drag{cursor:grabbing}
 .floor{position:absolute;left:-10%;right:-10%;top:calc(4% + min(52vw,500px)*.625 + 3px);bottom:-40px;background:linear-gradient(rgba(255,255,255,.55),rgba(246,230,236,.0) 2px,rgba(246,230,236,.35) 30%,rgba(246,230,236,.95) 80%);pointer-events:none;z-index:200}
@@ -73,7 +84,7 @@ h1.name{margin:.05em 0 0;font:800 clamp(40px,8.6vw,138px)/.95 Unbounded,sans-ser
 </style>
 <section id="top">
   <p class="kicker serif">Cinematographer, director <b>&amp;</b> 1st AC</p>
-  <h1 class="name chrome">JAEL ARELLANO</h1>
+  <h1 class="name chrome"><span>JAEL</span> <span>ARELLANO</span></h1>
   <span class="spk" style="left:9%;top:24%;font-size:26px">✦</span>
   <span class="spk" style="right:10%;top:19%;font-size:18px;animation-delay:-1s">✦</span>
   <span class="spk" style="right:16%;top:31%;font-size:12px;animation-delay:-2s">✦</span>
