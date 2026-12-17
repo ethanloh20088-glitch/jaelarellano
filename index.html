@@ -70,7 +70,7 @@ h1.name{margin:.05em 0 0;font:800 clamp(40px,8.6vw,138px)/.95 Unbounded,sans-ser
 .floor{position:absolute;left:-10%;right:-10%;top:calc(4% + min(52vw,500px)*.625 + 3px);bottom:-40px;background:linear-gradient(rgba(246,230,236,0),rgba(246,230,236,.35) 30%,rgba(246,230,236,.95) 80%);pointer-events:none;z-index:200}
 .it{all:unset;position:absolute;left:50%;top:4%;width:min(52vw,500px);aspect-ratio:16/10;margin-left:calc(min(52vw,500px)/-2);transform-origin:50% 50%;cursor:pointer;will-change:transform;-webkit-box-reflect:below 3px linear-gradient(transparent 55%,rgba(255,255,255,.35))}
 .it .fr{position:absolute;inset:0;overflow:hidden;border-radius:6px;background:#2b1a24;box-shadow:0 18px 40px rgba(90,20,60,.25)}
-.it img,.it canvas{display:block;width:100%;height:100%;object-fit:cover}
+.it img,.it canvas,.it video{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .it .shine{position:absolute;inset:0;border-radius:6px;background:linear-gradient(150deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 40%);pointer-events:none}
 .it .dim{position:absolute;inset:0;border-radius:6px;background:#f6e6ec;pointer-events:none}
 .it:focus-visible .fr{outline:3px solid var(--pink);outline-offset:4px}
@@ -266,9 +266,9 @@ const flow=$('flow');
 const L=Math.max(N,Math.ceil(11/N)*N);           // repeat projects so the flow always feels full
 const items=[];
 for(let k=0;k<L;k++){const i=k%N,p=PROJECTS[i];const b=document.createElement('button');b.className='it';b.dataset.k=k;b.setAttribute('aria-label',(k===0?'':'')+p.title);b.tabIndex=-1;
-  b.innerHTML=`<div class="fr">${isVid(p.thumb)?`<canvas data-v="${i}"></canvas>`:`<img src="${p.thumb?esc(p.thumb):mood(i*5+1)}" alt="" draggable="false">`}<div class="shine"></div><div class="dim"></div><span class="play">▶</span></div>`;
+  b.innerHTML=`<div class="fr">${isVid(p.thumb)?`<video src="${esc(p.thumb)}" muted loop playsinline autoplay preload="auto" disablepictureinpicture></video>`:`<img src="${p.thumb?esc(p.thumb):mood(i*5+1)}" alt="" draggable="false">`}<div class="shine"></div><div class="dim"></div><span class="play">▶</span></div>`;
   flow.appendChild(b);items.push(b)}
-flow.querySelectorAll('canvas[data-v]').forEach(c=>{const i=+c.dataset.v;vsrc(i);mirrors[i].push(c)});
+const fvids=[...flow.querySelectorAll('video')];fvids.forEach(v=>{v.muted=true;v.play().catch(()=>{})});
 $('dots').innerHTML=PROJECTS.map(()=>'<i></i>').join('');
 const dots=[...$('dots').children];
 
@@ -283,7 +283,7 @@ function render(){
     el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
     el.style.zIndex=100-Math.round(ab*10);
     el.firstElementChild.querySelector('.dim').style.opacity=Math.min(.55,ab*.14).toFixed(3);
-    const on=ab<.5;el.classList.toggle('on',on);el.classList.toggle('lv',ab<1.6);el.tabIndex=on?0:-1}
+    const on=ab<.5;el.classList.toggle('on',on);el.classList.toggle('lv',ab<1.6);const vv=el.querySelector('video');if(vv){if(!CR||ab<1.6){if(vv.paused)vv.play().catch(()=>{})}else if(!vv.paused)vv.pause()}el.tabIndex=on?0:-1}
   const cur=((Math.round(pos)%L)+L)%L,i=cur%N;
   if(i!==last){last=i;const p=PROJECTS[i];$('ct').textContent=p.title;$('ct').classList.toggle('long',p.title.length>28);$('cm').innerHTML=`<b>${esc(p.role)}</b> · ${esc(p.type)} · ${esc(p.year)}`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
 }
