@@ -15,7 +15,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.12;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 button{font:inherit;color:inherit}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
@@ -26,6 +26,7 @@ button{font:inherit;color:inherit}
 .gloss:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .gloss.silver{color:var(--ink);text-shadow:0 1px 0 #fff;background:linear-gradient(180deg,#ffffff 0%,#ece3e8 50%,#d9ccd4 51%,#f3eef1 100%);box-shadow:0 1px 0 #fff inset,0 -2px 6px rgba(80,40,60,.12) inset,0 6px 14px rgba(80,40,60,.15)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#player.open{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 </style>
 </head>
 <body>
@@ -174,7 +175,7 @@ footer a{text-decoration:none}
 </div></section>
 
 <style>
-#player{position:fixed;inset:0;z-index:80;background:rgba(32,16,26,.94);backdrop-filter:blur(10px);display:flex;flex-direction:column;padding:16px clamp(16px,3vw,36px) 24px;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
+#player{position:fixed;inset:0;z-index:80;background:rgba(32,16,26,.94);display:flex;flex-direction:column;padding:16px clamp(16px,3vw,36px) 24px;color:#fff;opacity:0;pointer-events:none;transition:opacity .2s}
 #player.open{opacity:1;pointer-events:auto}
 #player .top{display:flex;justify-content:space-between;align-items:center;height:48px;margin-bottom:12px}
 #player .top>span{font:800 15px Unbounded,sans-serif}
@@ -266,13 +267,13 @@ flow.querySelectorAll('canvas[data-v]').forEach(c=>{const i=+c.dataset.v;vsrc(i)
 $('dots').innerHTML=PROJECTS.map(()=>'<i></i>').join('');
 const dots=[...$('dots').children];
 
-let pos=0,target=0,last=-1,idle=0,drag=false,sx=0,sp=0,moved=0;
+let pos=0,target=0,last=-1,idle=0,drag=false,sx=0,sp=0,moved=0,dirty=true;
 const wrapd=o=>{o=((o%L)+L)%L;return o>L/2?o-L:o};
 function render(){
   const W=items[0].offsetWidth;
   for(let k=0;k<L;k++){const o=wrapd(k-pos),a=Math.max(-1,Math.min(1,o)),ab=Math.abs(o);
     const el=items[k];
-    if(ab>5.5){el.style.visibility='hidden';continue}el.style.visibility='';
+    if(ab>4.5){el.style.visibility='hidden';continue}el.style.visibility='';
     const x=a*W*.52+(o-a)*W*.17, z=-Math.abs(a)*W*.38-(ab-Math.abs(a))*W*.05, ry=-a*62;
     el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
     el.style.zIndex=100-Math.round(ab*10);
@@ -285,7 +286,8 @@ function go(d){target=Math.round(target)+d;idle=0}
 (function loop(now){
   const d=target-pos;pos+=Math.abs(d)<.001?d:d*.12;
   if(!drag&&!reduce&&!$('player').classList.contains('open')&&(idle+=16)>4200&&scrollY<innerHeight*.6){target=Math.round(target)+1;idle=0}
-  render();requestAnimationFrame(loop)})();
+  if(Math.abs(target-pos)>.0005||dirty){dirty=false;render()}requestAnimationFrame(loop)})();
+addEventListener('resize',()=>{dirty=true});
 
 /* drag / swipe / wheel / keys */
 flow.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sp=target;moved=0;flow.classList.add('drag');flow.setPointerCapture(e.pointerId)});
