@@ -27,13 +27,16 @@ button{font:inherit;color:inherit}
 .gloss.silver{color:var(--ink);text-shadow:0 1px 0 #fff;background:linear-gradient(180deg,#ffffff 0%,#ece3e8 50%,#d9ccd4 51%,#f3eef1 100%);box-shadow:0 1px 0 #fff inset,0 -2px 6px rgba(80,40,60,.12) inset,0 6px 14px rgba(80,40,60,.15)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 #player.open{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.t-noreflect .it{-webkit-box-reflect:none!important}
+.t-nospark .spk{animation:none!important;opacity:.8}
+.t-noname h1.name.chrome{filter:none!important}
 .cr body::after{mix-blend-mode:normal;opacity:.06}
 .cr nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(255,248,251,.86)}
 .cr .pic span{backdrop-filter:none;background:rgba(255,255,255,.55)}
 </style>
 </head>
 <body>
-<script>if(window.chrome)document.documentElement.classList.add('cr')</script>
+<script>if(window.chrome)document.documentElement.classList.add('cr');(function(){const q=location.search;['noreflect','novideo','nospark','noname'].forEach(k=>{if(q.includes(k))document.documentElement.classList.add('t-'+k)})})()</script>
 
 <style>
 nav{position:fixed;inset:14px 14px auto;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 #fff inset,0 6px 20px rgba(120,40,80,.1);font-size:13px}
@@ -254,7 +257,7 @@ function mood(seed){
 }
 
 /* ---------- shared video sources for MP4 thumbnails ---------- */
-const CR=!!window.chrome&&!/Safari\//.test(navigator.userAgent.replace(/Chrome\/[\d.]+ (Mobile )?Safari\//,''));
+const NOV=location.search.includes('novideo');const CR=!!window.chrome&&!/Safari\//.test(navigator.userAgent.replace(/Chrome\/[\d.]+ (Mobile )?Safari\//,''));
 const src={},mirrors={};
 function vsrc(i){if(src[i])return src[i];const v=document.createElement('video');v.src=PROJECTS[i].thumb;v.muted=true;v.loop=true;v.playsInline=true;v.autoplay=true;v.style.cssText='position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;top:0';document.body.appendChild(v);v.play().catch(()=>{});mirrors[i]=[];
   const draw=()=>{for(const c of mirrors[i]){if(CR&&c.width&&c.dataset.done&&!c.closest('.it').classList.contains('lv'))continue;c.dataset.done=1;if(!c.width&&v.videoWidth){c.width=Math.min(640,v.videoWidth);c.height=Math.round(c.width*v.videoHeight/v.videoWidth)}if(c.width)c.getContext('2d').drawImage(v,0,0,c.width,c.height)}};
@@ -283,7 +286,7 @@ function render(){
     el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg)`;
     el.style.zIndex=100-Math.round(ab*10);
     el.firstElementChild.querySelector('.dim').style.opacity=Math.min(.55,ab*.14).toFixed(3);
-    const on=ab<.5;el.classList.toggle('on',on);el.classList.toggle('lv',ab<1.6);const vv=el.querySelector('video');if(vv){if(!CR||ab<1.6){if(vv.paused)vv.play().catch(()=>{})}else if(!vv.paused)vv.pause()}el.tabIndex=on?0:-1}
+    const on=ab<.5;el.classList.toggle('on',on);el.classList.toggle('lv',ab<1.6);const vv=el.querySelector('video');if(vv){if((!CR||ab<1.6)&&!NOV){if(vv.paused)vv.play().catch(()=>{})}else if(!vv.paused)vv.pause()}el.tabIndex=on?0:-1}
   const cur=((Math.round(pos)%L)+L)%L,i=cur%N;
   if(i!==last){last=i;const p=PROJECTS[i];$('ct').textContent=p.title;$('ct').classList.toggle('long',p.title.length>28);$('cm').innerHTML=`<b>${esc(p.role)}</b> · ${esc(p.type)} · ${esc(p.year)}`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
 }
