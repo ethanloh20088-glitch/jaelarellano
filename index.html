@@ -72,7 +72,8 @@ h1.name{margin:.05em 0 0;font:800 clamp(40px,8.6vw,138px)/.95 Unbounded,sans-ser
 .it .play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px;padding-left:4px;background:rgba(255,111,174,.85);box-shadow:0 0 0 6px rgba(255,255,255,.35),0 8px 24px rgba(255,79,155,.5);opacity:0;transform:scale(.8);transition:.25s}
 .it.on:hover .play,.it.on:focus-visible .play{opacity:1;transform:none}
 .cap{position:relative;z-index:210;text-align:center;margin-top:-8px;min-height:74px}
-.cap .t{font-size:clamp(28px,3.2vw,42px);line-height:1.05}
+.cap .t{font-size:clamp(28px,3.2vw,42px);line-height:1.05;padding:0 16px}
+.cap .t.long{font-size:clamp(17px,1.7vw,24px);line-height:1.2;max-width:760px;margin:0 auto;min-height:2.4em;display:flex;align-items:flex-end;justify-content:center}
 .cap .m{margin-top:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--soft)}
 .cap .m b{color:var(--pink)}
 .ctrl{position:relative;z-index:210;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:18px}
@@ -214,6 +215,9 @@ const SITE={
 const PROJECTS=[
   // Copy one line per project. Newest first.
   // {title:'My Short Film', year:2026, type:'Short film', role:'Cinematographer', video:'https://youtu.be/...', thumb:'media/my-short.jpg', credits:'Directed by ...'},
+  {title:"That One Time My Dad Died and When I Went To Pack The House, I Stumbled Upon My Bro's Erotic Yaoi!!", year:2026, type:'Short film', role:'Cinematographer', video:'https://youtu.be/DQBlo-m6zK8', thumb:'https://i.ytimg.com/vi/DQBlo-m6zK8/maxresdefault.jpg'},
+  {title:'Scene 6 Genre', year:2026, type:'Short film', role:'Director', video:'https://youtu.be/8U6_CBxRRAQ', thumb:'https://i.ytimg.com/vi/8U6_CBxRRAQ/maxresdefault.jpg'},
+  {title:'Zebra Poetry', year:2026, type:'Short film', role:'Cinematographer', video:'https://youtu.be/z_Ye2duwmxo', thumb:'https://i.ytimg.com/vi/z_Ye2duwmxo/maxresdefault.jpg'},
   {title:'Merry', year:2026, type:'Short film', role:'Cinematographer', video:'', thumb:''},
   {title:'Christmas', year:2026, type:'Music video', role:'Director', video:'', thumb:''},
   {title:'Jael', year:2026, type:'Commercial', role:'Cinematographer', video:'', thumb:''},
@@ -275,7 +279,7 @@ function render(){
     el.firstElementChild.querySelector('.dim').style.opacity=Math.min(.55,ab*.14).toFixed(3);
     const on=ab<.5;el.classList.toggle('on',on);el.tabIndex=on?0:-1}
   const cur=((Math.round(pos)%L)+L)%L,i=cur%N;
-  if(i!==last){last=i;const p=PROJECTS[i];$('ct').textContent=p.title;$('cm').innerHTML=`<b>${esc(p.role)}</b> · ${esc(p.type)} · ${esc(p.year)}`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
+  if(i!==last){last=i;const p=PROJECTS[i];$('ct').textContent=p.title;$('ct').classList.toggle('long',p.title.length>28);$('cm').innerHTML=`<b>${esc(p.role)}</b> · ${esc(p.type)} · ${esc(p.year)}`;dots.forEach((d,j)=>d.classList.toggle('on',j===i))}
 }
 function go(d){target=Math.round(target)+d;idle=0}
 (function loop(now){
