@@ -307,7 +307,7 @@ flow.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sp=target;moved=0
 flow.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));target=sp-dx/(items[0].offsetWidth*.32);idle=0});
 const end=()=>{if(!drag)return;drag=false;flow.classList.remove('drag');target=Math.round(target)};
 flow.addEventListener('pointerup',end);flow.addEventListener('pointercancel',end);
-flow.addEventListener('click',e=>{if(moved>6)return;const b=e.target.closest('.it');if(!b)return;const o=wrapd(+b.dataset.k-pos);if(Math.abs(o)<.5)open(+b.dataset.k%N);else{target=Math.round(target+o);idle=0}});
+flow.addEventListener('click',e=>{if(moved>6)return;const hit=document.elementFromPoint(e.clientX,e.clientY);const b=(hit&&hit.closest('.it'))||e.target.closest('.it');if(!b)return;const o=wrapd(+b.dataset.k-pos);if(Math.abs(o)<.5)open(+b.dataset.k%N);else{target=Math.round(target+o);idle=0}});
 flow.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();target+=e.deltaX/180;clearTimeout(flow._t);flow._t=setTimeout(()=>target=Math.round(target),160);idle=0}},{passive:false});
 $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
 addEventListener('keydown',e=>{if($('player').classList.contains('open')||scrollY>innerHeight*.7)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
